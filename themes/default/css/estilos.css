@@ -1,0 +1,127 @@
+body {
+    min-height: 100vh;
+    background: #f4f7f6;
+    color: #1f2a28;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    letter-spacing: 0;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 15px;
+}
+
+.container > .row {
+    width: 100%;
+    margin: 0;
+}
+
+.formulario {
+    background: #ffffff;
+    border: 1px solid #dfe7e4;
+    border-radius: 8px;
+    box-shadow: 0 18px 45px rgba(20, 35, 32, .12);
+    color: #1f2a28;
+    padding: 28px;
+}
+
+.formulario img {
+    max-height: 120px;
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.form-control {
+    min-height: 44px;
+    background: #f8faf9;
+    border: 1px solid #dfe7e4;
+    border-radius: 8px;
+    box-shadow: none;
+    color: #1f2a28;
+    outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.form-control:focus {
+    background: #ffffff;
+    border-color: #167761;
+    box-shadow: 0 0 0 3px rgba(22, 119, 97, .12);
+    color: #1f2a28;
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: #73827d;
+}
+
+.ingresar {
+    background: #167761;
+    border: 1px solid #167761;
+    border-radius: 8px;
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700 !important;
+    min-height: 44px;
+    padding: 10px;
+    transition: background .18s ease, border-color .18s ease;
+}
+
+.ingresar:hover,
+.ingresar:focus {
+    background: #0f5f4e;
+    border-color: #0f5f4e;
+    color: #ffffff;
+}
+
+.olvide,
+.olvide1 {
+    color: #167761;
+    text-decoration: none;
+}
+
+.olvide:hover,
+.olvide1:hover {
+    color: #0f5f4e;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.olvide1 {
+    background: transparent;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 700 !important;
+    padding: 0;
+}
+
+p.error_msg,
+p.success_msg {
+    border-radius: 8px;
+    margin: 10px 0 0;
+    padding: 10px 12px;
+}
+
+p.error_msg {
+    background: #fff0f0;
+    color: #9a3c3c;
+}
+
+p.success_msg {
+    background: #eef8f4;
+    color: #167761;
+}
+
+@media (max-width: 576px) {
+    .container {
+        align-items: flex-start;
+        padding-top: 28px;
+    }
+
+    .formulario {
+        padding: 22px 18px;
+    }
+}

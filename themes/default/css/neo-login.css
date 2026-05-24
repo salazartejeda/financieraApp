@@ -1,0 +1,245 @@
+:root {
+  --login-ink: #172033;
+  --login-muted: #667085;
+  --login-line: #d9e1ea;
+  --login-teal: #0f766e;
+  --login-teal-bright: #14b8a6;
+  --login-panel: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body.neo-login-body {
+  background: #eef5f7;
+  color: var(--login-ink);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  margin: 0;
+}
+
+.neo-login-page {
+  display: grid;
+  grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.neo-login-panel {
+  align-items: stretch;
+  background: var(--login-panel);
+  border-right: 1px solid rgba(23, 32, 51, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 46px;
+}
+
+.neo-login-brand {
+  margin-bottom: 28px;
+}
+
+.neo-login-brand img {
+  border: 1px solid var(--login-line);
+  border-radius: 8px;
+  height: 58px;
+  margin-bottom: 18px;
+  object-fit: contain;
+  padding: 6px;
+  width: 58px;
+}
+
+.neo-login-brand span {
+  color: var(--login-teal);
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.neo-login-brand h1 {
+  color: var(--login-ink);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.neo-login-form label {
+  color: #344054;
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.neo-login-field {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid var(--login-line);
+  border-radius: 8px;
+  display: flex;
+  margin-bottom: 16px;
+  min-height: 46px;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.neo-login-field:focus-within {
+  background: #fff;
+  border-color: var(--login-teal-bright);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.13);
+}
+
+.neo-login-field > i {
+  color: var(--login-muted);
+  padding-left: 14px;
+  width: 36px;
+}
+
+.neo-login-field input {
+  background: transparent;
+  border: 0;
+  color: var(--login-ink);
+  flex: 1;
+  font-size: 14px;
+  height: 44px;
+  min-width: 0;
+  outline: 0;
+  padding: 0 12px 0 4px;
+}
+
+.neo-pass-toggle {
+  background: transparent;
+  border: 0;
+  color: var(--login-muted);
+  height: 44px;
+  outline: 0;
+  width: 42px;
+}
+
+.neo-login-submit {
+  align-items: center;
+  background: var(--login-teal);
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  display: flex;
+  font-weight: 800;
+  justify-content: space-between;
+  margin-top: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.neo-login-submit:hover,
+.neo-login-submit:focus {
+  background: #0d9488;
+  color: #fff;
+  outline: 0;
+}
+
+.neo-login-message {
+  margin-bottom: 16px;
+}
+
+.neo-login-message p {
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.neo-login-message .error_msg {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.neo-login-message .success_msg {
+  background: #d9f5ef;
+  color: #0f766e;
+}
+
+.neo-login-aside {
+  align-items: end;
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.95), rgba(15, 23, 42, 0.96)),
+    url("../images/login-bg.jpg");
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  padding: 56px;
+}
+
+.neo-login-aside div {
+  max-width: 620px;
+}
+
+.neo-login-kicker {
+  color: #99f6e4;
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.neo-login-aside h2 {
+  color: #fff;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+
+.neo-login-aside p {
+  color: #d5e7e5;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 500px;
+}
+
+@media (max-width: 860px) {
+  .neo-login-page {
+    background: linear-gradient(135deg, #e6f4f1, #f7fafc);
+    display: flex;
+    min-height: 100vh;
+    padding: 22px;
+  }
+
+  .neo-login-panel {
+    border: 1px solid rgba(23, 32, 51, 0.08);
+    border-radius: 8px;
+    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+    margin: auto;
+    max-width: 440px;
+    padding: 28px;
+    width: 100%;
+  }
+
+  .neo-login-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .neo-login-page {
+    padding: 12px;
+  }
+
+  .neo-login-panel {
+    padding: 22px;
+  }
+
+  .neo-login-brand h1 {
+    font-size: 22px;
+  }
+}
+

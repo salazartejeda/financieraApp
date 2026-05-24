@@ -1,0 +1,32 @@
+# Local configuration and credentials
+application/config/database.php
+.env
+*.env
+
+# Runtime/cache/log files
+application/cache/*
+!application/cache/index.html
+application/logs/*
+!application/logs/index.html
+
+# User uploads and private documents
+uploads/*
+!uploads/.gitkeep
+
+# Backups and build artifacts
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+node_modules/
+android/
+ios/
+dist/
+build/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

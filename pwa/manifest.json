@@ -1,0 +1,41 @@
+{
+  "name": "PRINS Cobranza",
+  "short_name": "Cobranza",
+  "description": "App de cobranza móvil - Inversiones PRINS",
+  "start_url": "/appdemo/pwa/index.html",
+  "scope": "/appdemo/pwa/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "lang": "es",
+  "categories": ["finance", "business"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Registrar Cobro",
+      "short_name": "Cobro",
+      "url": "/appdemo/pwa/index.html#portfolio",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ver Recibos",
+      "short_name": "Recibos",
+      "url": "/appdemo/pwa/index.html#receipts",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

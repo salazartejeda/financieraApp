@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sistema financiero">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <path d="M144 154c0-22 18-40 40-40h144c22 0 40 18 40 40v204c0 22-18 40-40 40H184c-22 0-40-18-40-40V154z" fill="#ffffff"/>
+  <path d="M188 171h136v34H188v-34zm0 70h136v28H188v-28zm0 60h80v28h-80v-28z" fill="#0f766e"/>
+  <circle cx="324" cy="322" r="52" fill="#14b8a6"/>
+  <path d="M310 321l22 22 48-58" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

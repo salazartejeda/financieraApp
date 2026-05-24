@@ -1,0 +1,586 @@
+{
+	"info": {
+		"_postman_id": "api-movil-cobranza",
+		"name": "API Móvil Cobranza",
+		"description": "Colección de endpoints para la API de Cobranza Móvil - CodeIgniter 3",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://financiera.local/apimovil",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "01 - Autenticación",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if(jsonData.estado === 1 && jsonData.token) {",
+									"    pm.collectionVariables.set('token', jsonData.token);",
+									"    console.log('Token guardado: ' + jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "username", "value": "admin", "type": "text"},
+								{"key": "password", "value": "123", "type": "text"},
+								{"key": "device_uuid", "value": "TEST-DEVICE-001", "type": "text"},
+								{"key": "device_model", "value": "Postman Test", "type": "text"},
+								{"key": "device_os", "value": "Windows", "type": "text"},
+								{"key": "app_version", "value": "1.0.0", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/login"
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/logout"
+					}
+				}
+			]
+		},
+		{
+			"name": "02 - Configuración",
+			"item": [
+				{
+					"name": "Config (sin auth)",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/config"
+					}
+				},
+				{
+					"name": "Sucursales",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/branches"
+					}
+				}
+			]
+		},
+		{
+			"name": "03 - Cartera",
+			"item": [
+				{
+					"name": "Portfolio (cartera)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/portfolio"
+					}
+				},
+				{
+					"name": "Detalle Cliente",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/customer/1"
+					}
+				},
+				{
+					"name": "Detalle Préstamo",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/loan/1"
+					}
+				},
+				{
+					"name": "Estado de Cuenta",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/statement/1"
+					}
+				}
+			]
+		},
+		{
+			"name": "04 - Pagos",
+			"item": [
+				{
+					"name": "Registrar Pago",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "loan_id", "value": "1", "type": "text"},
+								{"key": "deposit_amount", "value": "500", "type": "text"},
+								{"key": "local_uuid", "value": "test-pay-001", "type": "text"},
+								{"key": "device_uuid", "value": "TEST-DEVICE-001", "type": "text"},
+								{"key": "latitude", "value": "12.1364", "type": "text"},
+								{"key": "longitude", "value": "-86.2514", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/payments"
+					}
+				},
+				{
+					"name": "Recibos del Día",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/receipts/today"
+					}
+				},
+				{
+					"name": "Consultar Recibo",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/receipts/1"
+					}
+				},
+				{
+					"name": "Anular Pago",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "reason", "value": "Error en monto - prueba", "type": "text"},
+								{"key": "device_uuid", "value": "TEST-DEVICE-001", "type": "text"},
+								{"key": "latitude", "value": "12.1364", "type": "text"},
+								{"key": "longitude", "value": "-86.2514", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/payments/void/1"
+					}
+				}
+			]
+		},
+		{
+			"name": "05 - Caja",
+			"item": [
+				{
+					"name": "Estado de Caja",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/cashbox"
+					}
+				},
+				{
+					"name": "Abrir Caja",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "monto", "value": "1000", "type": "text"},
+								{"key": "monto_dolar", "value": "0", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/cashbox/open"
+					}
+				},
+				{
+					"name": "Transacciones de Caja",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/cashbox/transactions"
+					}
+				},
+				{
+					"name": "Cerrar Caja (con denominaciones)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "monto", "value": "1500", "type": "text"},
+								{"key": "monto_dolar", "value": "0", "type": "text"},
+								{"key": "deno_1000", "value": "1", "type": "text"},
+								{"key": "deno_500", "value": "1", "type": "text"},
+								{"key": "deno_200", "value": "0", "type": "text"},
+								{"key": "deno_100", "value": "0", "type": "text"},
+								{"key": "deno_50", "value": "0", "type": "text"},
+								{"key": "deno_20", "value": "0", "type": "text"},
+								{"key": "deno_10", "value": "0", "type": "text"},
+								{"key": "deno_5", "value": "0", "type": "text"},
+								{"key": "deno_1", "value": "0", "type": "text"},
+								{"key": "deno_0_50", "value": "0", "type": "text"},
+								{"key": "deno_0_25", "value": "0", "type": "text"},
+								{"key": "deno_0_10", "value": "0", "type": "text"},
+								{"key": "deno_0_05", "value": "0", "type": "text"},
+								{"key": "deno_0_01", "value": "0", "type": "text"},
+								{"key": "deno_100_d", "value": "0", "type": "text"},
+								{"key": "deno_50_d", "value": "0", "type": "text"},
+								{"key": "deno_20_d", "value": "0", "type": "text"},
+								{"key": "deno_10_d", "value": "0", "type": "text"},
+								{"key": "deno_5_d", "value": "0", "type": "text"},
+								{"key": "deno_1_d", "value": "0", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/cashbox/close_full"
+					}
+				}
+			]
+		},
+		{
+			"name": "06 - GPS y Ubicación",
+			"item": [
+				{
+					"name": "Registrar Ubicación",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "event_type", "value": "LOGIN", "type": "text"},
+								{"key": "latitude", "value": "12.1364", "type": "text"},
+								{"key": "longitude", "value": "-86.2514", "type": "text"},
+								{"key": "accuracy", "value": "10.5", "type": "text"},
+								{"key": "device_uuid", "value": "TEST-DEVICE-001", "type": "text"},
+								{"key": "local_uuid", "value": "gps-001", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/locations"
+					}
+				},
+				{
+					"name": "Reporte GPS",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": {
+							"raw": "{{base_url}}/report/gps?date=2026-05-22",
+							"host": ["{{base_url}}"],
+							"path": ["report", "gps"],
+							"query": [
+								{"key": "date", "value": "2026-05-22"}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "07 - Gastos",
+			"item": [
+				{
+					"name": "Registrar Gasto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "amount", "value": "150", "type": "text"},
+								{"key": "concept", "value": "Combustible ruta norte", "type": "text"},
+								{"key": "category", "value": "combustible", "type": "text"},
+								{"key": "local_uuid", "value": "exp-001", "type": "text"},
+								{"key": "device_uuid", "value": "TEST-DEVICE-001", "type": "text"},
+								{"key": "latitude", "value": "12.1364", "type": "text"},
+								{"key": "longitude", "value": "-86.2514", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/expenses"
+					}
+				},
+				{
+					"name": "Listar Gastos del Día",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/expenses"
+					}
+				},
+				{
+					"name": "Subir Evidencia de Gasto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "evidence", "type": "file", "src": ""}
+							]
+						},
+						"url": "{{base_url}}/expenses/upload/1"
+					}
+				}
+			]
+		},
+		{
+			"name": "08 - Sincronización",
+			"item": [
+				{
+					"name": "Push (enviar offline)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"},
+							{"key": "Content-Type", "value": "application/x-www-form-urlencoded"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "device_uuid", "value": "TEST-DEVICE-001", "type": "text"},
+								{"key": "operations[0][operation_type]", "value": "expense", "type": "text"},
+								{"key": "operations[0][local_uuid]", "value": "sync-exp-001", "type": "text"},
+								{"key": "operations[0][payload][amount]", "value": "200", "type": "text"},
+								{"key": "operations[0][payload][concept]", "value": "Almuerzo offline", "type": "text"},
+								{"key": "operations[0][payload][local_uuid]", "value": "sync-exp-001", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/sync/push"
+					}
+				},
+				{
+					"name": "Pull (descargar datos)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/sync/pull"
+					}
+				},
+				{
+					"name": "Procesar Cola",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/sync/process"
+					}
+				},
+				{
+					"name": "Estado Sync",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/sync/status"
+					}
+				},
+				{
+					"name": "Conflictos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/sync/conflicts"
+					}
+				}
+			]
+		},
+		{
+			"name": "09 - Programación",
+			"item": [
+				{
+					"name": "Programaciones del Día",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/schedules/2026-05-22"
+					}
+				},
+				{
+					"name": "Actualizar Programación",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{"key": "status", "value": "completed", "type": "text"},
+								{"key": "notes", "value": "Cliente pagó cuota completa", "type": "text"},
+								{"key": "device_uuid", "value": "TEST-DEVICE-001", "type": "text"},
+								{"key": "latitude", "value": "12.1364", "type": "text"},
+								{"key": "longitude", "value": "-86.2514", "type": "text"}
+							]
+						},
+						"url": "{{base_url}}/schedules/update/1"
+					}
+				}
+			]
+		},
+		{
+			"name": "10 - Reportes",
+			"item": [
+				{
+					"name": "Reporte Diario",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/report/daily"
+					}
+				},
+				{
+					"name": "Historial Cobros",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": {
+							"raw": "{{base_url}}/report/collections?from=2026-05-01&to=2026-05-22",
+							"host": ["{{base_url}}"],
+							"path": ["report", "collections"],
+							"query": [
+								{"key": "from", "value": "2026-05-01"},
+								{"key": "to", "value": "2026-05-22"}
+							]
+						}
+					}
+				},
+				{
+					"name": "Préstamos Vencidos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/report/overdue"
+					}
+				},
+				{
+					"name": "KPIs Performance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": {
+							"raw": "{{base_url}}/report/performance?month=05&year=2026",
+							"host": ["{{base_url}}"],
+							"path": ["report", "performance"],
+							"query": [
+								{"key": "month", "value": "05"},
+								{"key": "year", "value": "2026"}
+							]
+						}
+					}
+				},
+				{
+					"name": "Bitácora Auditoría",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/report/audit"
+					}
+				},
+				{
+					"name": "Historial Cajas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/report/cashbox_history"
+					}
+				}
+			]
+		},
+		{
+			"name": "11 - Admin Supervisión",
+			"item": [
+				{
+					"name": "Dashboard Gestores",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/admin/collectors"
+					}
+				},
+				{
+					"name": "Detalle Gestor",
+					"request": {
+						"method": "GET",
+						"header": [
+							{"key": "Authorization", "value": "{{token}}"}
+						],
+						"url": "{{base_url}}/admin/collector/1/detail"
+					}
+				}
+			]
+		}
+	]
+}
